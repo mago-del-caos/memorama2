@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Memorama Musical - Aprende Música Jugando</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Pantalla de inicio -->
+    <div id="pantalla-inicio" class="pantalla-inicio">
+        <div class="inicio-contenido">
+            <h1 class="titulo-principal">🎵 Memorama Musical 🎶</h1>
+            <p class="subtitulo">¡Encuentra los pares de símbolos musicales!</p>
+            <div class="notas-flotantes">
+                <span class="nota-float">🎹</span>
+                <span class="nota-float">🎸</span>
+                <span class="nota-float">🥁</span>
+                <span class="nota-float">🎺</span>
+                <span class="nota-float">🎻</span>
+            </div>
+            <div class="selector-dificultad">
+                <h3>Elige la dificultad:</h3>
+                <button class="btn-dificultad btn-facil" onclick="iniciarJuego(6)">
+                    ⭐ Fácil (6 pares)
+                </button>
+                <button class="btn-dificultad btn-normal" onclick="iniciarJuego(8)">
+                    ⭐⭐ Normal (8 pares)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de juego -->
+    <div id="pantalla-juego" class="pantalla-juego oculto">
+        <header class="header-juego">
+            <div class="info-juego">
+                <div class="stat">
+                    <span class="stat-icon">🎯</span>
+                    <span class="stat-label">Movimientos:</span>
+                    <span id="movimientos" class="stat-valor">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">✅</span>
+                    <span class="stat-label">Pares:</span>
+                    <span id="pares" class="stat-valor">0/8</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-icon">⏱️</span>
+                    <span class="stat-label">Tiempo:</span>
+                    <span id="tiempo" class="stat-valor">0:00</span>
+                </div>
+            </div>
+            <button class="btn-reiniciar" onclick="reiniciarJuego()">🔄 Reiniciar</button>
+        </header>
+
+        <div id="tablero" class="tablero">
+            <!-- Las cartas se generan dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Pantalla de victoria -->
+    <div id="pantalla-victoria" class="pantalla-victoria oculto">
+        <div class="victoria-contenido">
+            <h1 class="titulo-victoria">🎉 ¡Felicidades! 🎉</h1>
+            <p class="mensaje-victoria">¡Encontraste todos los pares!</p>
+            <div class="estrellas-victoria">
+                <span class="estrella">⭐</span>
+                <span class="estrella">⭐</span>
+                <span class="estrella">⭐</span>
+            </div>
+            <div class="stats-victoria">
+                <p>🎯 Movimientos: <span id="movimientos-final"></span></p>
+                <p>⏱️ Tiempo: <span id="tiempo-final"></span></p>
+            </div>
+            <button class="btn-jugar-otra" onclick="volverInicio()">🏠 Jugar Otra Vez</button>
+        </div>
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
